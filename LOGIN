@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +21,6 @@
 </form>
 
 <p id="message"></p>
-<p id="attempts">Attempts left: 3</p>
 
 <script>
 const validUsername = "Cedrick";
@@ -47,11 +45,10 @@ const enteredUser = usernameInput.value;
 const enteredPass = passwordInput.value;
 
 if (enteredUser === validUsername && enteredPass === validPassword) {
-messageEl.textContent = "Login successful!";
+messageEl.innerHTML = "Login successful!";
 } else {
 attemptsLeft--;
-messageEl.textContent = "Invalid credential";
-attemptsEl.textContent = "Attempts left: " + attemptsLeft;
+messageEl.innerHTML = "Invalid credential <br> Attempts left: " + attemptsLeft;
 
 if (attemptsLeft === 0) {
 loginBtn.disabled = true;
